@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0f1418;
+  --color-foreground: #f0f2f5;
+
+  --color-card: #141a1f;
+
+  --color-primary: #20b2a6;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #1f2830;
+  --color-secondary-foreground: #20b2a6;
+
+  --color-muted: #252e37;
+  --color-muted-foreground: #7a8491;
+
+  --color-boarder: #242b32;
+
+  --radius: 0.75rem;
+
+  --color-highlight: #f5a623;
+  --color-surface: #1a2329;
+}
+
+
+/* =========================
+   BASE
+========================= */
+
+@layer base {
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Inter", sans-serif;
+  }
+
+  .font-serif {
+    font-family: "Playfair Display", serif;
+  }
+}
+
+
+/* =========================
+   COMPONENTS
+========================= */
+
+@layer components {
+
+  /*  GLASS SYSTEM */
+  .glass {
+    background-color: color-mix(
+      in srgb,
+      var(--color-surface),
+      50%,
+      transparent
+    );
+
+    backdrop-filter: blur(16px);
+
+    border: 1px solid color-mix(
+      in srgb,
+      var(--color-boarder) 50%,
+      transparent
+    );
+  }
+
+
+  .glass-strong {
+    background-color: color-mix(
+      in srgb,
+      var(--color-surface),
+      80%,
+      transparent
+    );
+
+    backdrop-filter: blur(24px);
+
+    border: 1px solid color-mix(
+      in srgb,
+      var(--color-boarder) 60%,
+      transparent
+    );
+  }
+
+
+  /* Glow text */
+  .glow-text {
+    text-shadow:
+      0 0 10px rgba(32, 178, 166, 0.4),
+      0 0 30px rgba(32, 178, 166, 0.3),
+      0 0 60px rgba(32, 178, 166, 0.15);
+  }
+
+
+  /* Glow border */
+  .glow-boarder {
+    box-shadow:
+      0 0 20px rgba(32, 178, 166, 0.2),
+      inset 0 0 20px rgba(32, 178, 166, 0.05);
+  }
+
+
+  /* Skills */
+  .skill-pill {
+    flex-shrink: 0;
+
+    padding: 10px 20px;
+
+    border-radius: 9999px;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    background: rgba(255, 255, 255, 0.04);
+
+    backdrop-filter: blur(8px);
+
+    color: #9ca3af;
+
+    font-size: 0.875rem;
+
+    white-space: nowrap;
+
+    transition:
+      border-color 300ms ease,
+      color 300ms ease,
+      background 300ms ease,
+      transform 300ms ease;
+  }
+
+
+  .skill-pill:hover {
+    border-color: rgba(32, 178, 166, 0.6);
+
+    color: #20b2a6;
+
+    background: rgba(32, 178, 166, 0.06);
+
+    transform: translateY(-3px);
+  }
+
+
+  /* Marquee */
+  .marquee-track {
+    display: flex;
+
+    width: max-content;
+
+    animation: marquee 35s linear infinite;
+  }
+
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@layer utilities {
+
+  /* Fade entrance */
+  @keyframes fade-in {
+
+    from {
+      opacity: 0;
+
+      transform: translateY(20px);
+
+      filter: blur(10px);
+    }
+
+    to {
+      opacity: 1;
+
+      transform: translateY(0);
+
+      filter: blur(0);
+    }
+
+  }
+
+
+  /* Floating background dots */
+  @keyframes slow-drift {
+
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+
+    25% {
+      transform: translate(20px, -30px) scale(1.2);
+    }
+
+    50% {
+      transform: translate(-15px, -20px) scale(0.8);
+    }
+
+    75% {
+      transform: translate(30px, 10px) scale(1.1);
+    }
+
+  }
+
+
+  /* Floating badges */
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+
+  }
+
+
+  /* Skills marquee */
+  @keyframes marquee {
+
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+
+  }
+
+
+  /* Animation classes */
+
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out both;
+  }
+
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+
+
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+
+
+  .animation-delay-800 {
+    animation-delay: 800ms;
+  }
+}
